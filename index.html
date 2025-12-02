@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectra Events | Curating Unforgettable Experiences</title>
+    <!-- Using Inter for a professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #e91e63; /* Vibrant Pink/Crimson */
+            --secondary-color: #2196f3; /* Bright Blue */
+            --background-light: #f4f7f6;
+            --text-dark: #2c3e50;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+        
+        /* 1. HEADER AND NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav li {
+            margin-left: 25px;
+        }
+
+        nav a {
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1565c0;
+        }
+
+        /* 2. HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(233, 30, 99, 0.75), rgba(233, 30, 99, 0.75)), 
+                      url('https://placehold.co/1200x500/e91e63/ffffff?text=Event+Setup+Background') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 150px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* 3. EVENT LISTINGS */
+        #listings {
+            background-color: var(--background-light);
+        }
+        
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .event-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s;
+        }
+        
+        .event-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content h3 {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .event-meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .event-meta i {
+            color: var(--secondary-color);
+            margin-right: 5px;
+        }
+
+        /* 4. TESTIMONIALS */
+        #testimonials {
+            background-color: var(--white);
+        }
+
+        .testimonial-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .testimonial-card {
+            max-width: 350px;
+            background: var(--background-light);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .quote-icon {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .client-name {
+            font-weight: 700;
+            margin-top: 15px;
+            color: var(--text-dark);
+        }
+        
+        .client-event {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* 5. BOOKING FORM / CONTACT */
+        #booking {
+            background-color: var(--background-light);
+        }
+
+        .booking-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Message Box */
+        #form-message {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+        }
+
+        /* 6. FOOTER */
+        footer {
+            background-color: var(--text-dark);
+            color: #ccc;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--secondary-color);
+        }
+
+        /* RESPONSIVENESS */
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1rem; }
+
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            nav li {
+                margin: 5px 10px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .event-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER & NAVIGATION -->
+    <header>
+        <div class="navbar container">
+            <a href="#" class="logo">Spectra Events</a>
+            <nav>
+                <ul>
+                    <li><a href="#listings">Events</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#booking">Contact & Book</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+        <h1>Bringing Your Vision to Life</h1>
+        <p>Expert management for corporate events, weddings, and private parties across the country.</p>
+        <a href="#booking" class="btn btn-primary">Plan Your Event Now</a>
+    </section>
+
+    <!-- 3. EVENT LISTINGS -->
+    <section id="listings">
+        <div class="container">
+            <h2>Our Service Spectrum</h2>
+            <div class="event-grid">
+                
+                <!-- Event Card 1: Corporate -->
+                <div class="event-card">
+                    <img src="https://placehold.co/400x200/2196f3/ffffff?text=Corporate+Gala" alt="Corporate Event" class="card-img">
+                    <div class="card-content">
+                        <h3>Corporate Galas & Summits</h3>
+                        <p class="event-meta"><i class="fas fa-calendar-alt"></i> Planning | <i class="fas fa-users"></i> Logistics | <i class="fas fa-lightbulb"></i> Production</p>
+                        <p>Flawless execution of large-scale conferences, awards nights, and product launches.</p>
+                        <a href="#booking" class="btn btn-secondary">Request Quote</a>
+                    </div>
+                </div>
+
+                <!-- Event Card 2: Weddings -->
+                <div class="event-card">
+                    <img src="https://placehold.co/400x200/e91e63/ffffff?text=Grand+Wedding" alt="Wedding Event" class="card-img">
+                    <div class="card-content">
+                        <h3>Destination Wedding Management</h3>
+                        <p class="event-meta"><i class="fas fa-heart"></i> Theme Design | <i class="fas fa-plane"></i> Travel | <i class="fas fa-camera"></i> Vendor Curation</p>
+                        <p>Creating magical, stress-free weddings in beautiful domestic and international locations.</p>
+                        <a href="#booking" class="btn btn-secondary">Request Quote</a>
+                    </div>
+                </div>
+                
+                <!-- Event Card 3: Private -->
+                <div class="event-card">
+                    <img src="https://placehold.co/400x200/ffc107/000000?text=Private+Party" alt="Private Party" class="card-img">
+                    <div class="card-content">
+                        <h3>Milestone Birthday Parties</h3>
+                        <p class="event-meta"><i class="fas fa-birthday-cake"></i> Concept | <i class="fas fa-music"></i> Entertainment | <i class="fas fa-utensils"></i> Catering</p>
+                        <p>Customized, high-end parties for birthdays, anniversaries, and social gatherings.</p>
+                        <a href="#booking" class="btn btn-secondary">Request Quote</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    
+    <!-- 4. TESTIMONIALS -->
+    <section id="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="quote-icon"><i class="fas fa-quote-left"></i></p>
+                    <p>Spectra made our conference the smoothest event we've ever hosted. Their attention to detail, even under pressure, was phenomenal.</p>
+                    <p class="client-name">— Rajeev Mehta, CEO</p>
+                    <p class="client-event">Tech Summit 2024</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="quote-icon"><i class="fas fa-quote-left"></i></p>
+                    <p>Our wedding was a dream come true! They managed everything from vendors to guest travel flawlessly. Highly recommended!</p>
+                    <p class="client-name">— Anjali & Kabir S.</p>
+                    <p class="client-event">Destination Wedding</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <p class="quote-icon"><i class="fas fa-quote-left"></i></p>
+                    <p>The 50th birthday party was executed with elegance and fun. We didn't have to worry about a thing all evening.</p>
+                    <p class="client-name">— Farida Ali</p>
+                    <p class="client-event">Private Celebration</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BOOKING FORM / CONTACT -->
+    <section id="booking">
+        <div class="container">
+            <h2>Start Planning Your Event</h2>
+            <form id="booking-form" class="booking-form">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" required placeholder="Your Name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventType">Type of Event:</label>
+                    <select id="eventType" required>
+                        <option value="">-- Select Event Type --</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Corporate">Corporate Event</option>
+                        <option value="Party">Private Party/Celebration</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Preferred Date:</label>
+                    <input type="date" id="date" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="details">Event Details & Budget (optional):</label>
+                    <textarea id="details" rows="4" placeholder="Tell us more about your vision..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Get a Free Consultation</button>
+            </form>
+            
+            <!-- JavaScript Message Box -->
+            <div id="form-message"></div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Spectra Events Management. All rights reserved.</p>
+            <p>Contact: <a href="mailto:info@spectraevents.com">info@spectraevents.com</a> | Phone: (555) 123-4567</p>
+        </div>
+    </footer>
+
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        document.getElementById('booking-form').addEventListener('submit', function(event) {
+            // Prevent the default form submission (page reload)
+            event.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const eventType = document.getElementById('eventType').value;
+            const date = document.getElementById('date').value;
+            
+            const messageElement = document.getElementById('form-message');
+
+            if (eventType === "") {
+                // Basic Validation
+                messageElement.style.display = 'block';
+                messageElement.style.backgroundColor = '#f8d7da';
+                messageElement.style.color = '#721c24';
+                messageElement.innerHTML = '<strong>Error:</strong> Please select an event type.';
+                return;
+            }
+
+            // Simulate submission confirmation
+            const successMessage = `
+                <i class="fas fa-check-circle"></i> 
+                <strong>Success!</strong> Thank you, ${name}. 
+                Your request for a <strong>${eventType}</strong> event consultation 
+                on ${date} has been submitted. We will contact you within 24 hours!
+            `;
+
+            messageElement.style.display = 'block';
+            messageElement.style.backgroundColor = '#d4edda';
+            messageElement.style.color = '#155724';
+            messageElement.innerHTML = successMessage;
+
+            // Clear the form fields after successful submission
+            this.reset();
+        });
+    </script>
+</body>
+</html>
